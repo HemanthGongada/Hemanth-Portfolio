@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemanth Gongada - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(to right, #4f46e5, #ec4899);
+        }
+        #hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-title {
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .skill-badge {
+            display: inline-block;
+            background: rgba(79, 70, 229, 0.2);
+            color: #c7d2fe;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+            border: 1px solid rgba(99, 102, 241, 0.5);
+            transition: all 0.3s ease;
+        }
+        .skill-badge:hover {
+            background: rgba(79, 70, 229, 0.4);
+            transform: translateY(-3px);
+        }
+        .profile-image {
+            border: 4px solid #4f46e5;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white smooth-scroll">
+    <!-- Navigation -->
+    <nav class="bg-gray-800 shadow-lg fixed w-full z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold gradient-text">Hemanth Gongada</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#home" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Home</a>
+                    <a href="#about" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">About</a>
+                    <a href="#projects" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Projects</a>
+                    <a href="#skills" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Skills</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 relative overflow-hidden">
+        <div id="hero-particles"></div>
+        <div class="hero-content text-center" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 hero-title">Hemanth Gongada</h1>
+            <p class="text-xl mb-6 max-w-md mx-auto">Java & Full Stack Development Enthusiast</p>
+            <p class="text-lg mb-8 max-w-lg mx-auto">Passionate About Creating Impactful Software</p>
+            <a href="#contact" class="bg-indigo-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-700 transition mr-4">Get in Touch</a>
+            <a href="#projects" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-indigo-600 transition">View Projects</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">About Me</h2>
+            <div class="flex flex-col md:flex-row items-center" data-aos="fade-right">
+                <div class="md:w-1/3 mb-6 md:mb-0 flex justify-center">
+                    <!-- Try this direct Google Drive link format -->
+                    <img 
+                        src="https://drive.google.com/thumbnail?id=18jEuD0FU2apmh5K2lA-FvqVUveMX7Nnz&sz=w1000" 
+                        alt="Hemanth Gongada" 
+                        class="w-64 h-64 rounded-full profile-image object-cover"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80'"
+                    >
+                </div>
+                <div class="md:w-2/3 md:pl-10">
+                    <p class="text-lg mb-4">
+                        Results-oriented recent graduate with a strong foundation in Java, Spring Boot, and MySQL, complemented by front-end skills in React.js. Proven ability to deliver full-stack solutions, demonstrated by developing a pet adoption platform that streamlined multi-role workflows and a library management system that automated inventory tracking.
+                    </p>
+                    <p class="text-lg">
+                        Eager to apply my practical experience from an internship and academic projects to build scalable and efficient software.
+                    </p>
+                    <div class="mt-6 flex space-x-4">
+                        <a href="mailto:hemanthgongada134@gmail.com" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition flex items-center">
+                            <i class="fas fa-envelope mr-2"></i> Email Me
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">My Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="project-card bg-gray-800 rounded-lg shadow-lg p-6" data-aos="zoom-in">
+                    <h3 class="text-xl font-semibold mb-2 text-indigo-400">Care4Pets - Pet Adoption System</h3>
+                    <p class="text-gray-300 mb-4">A secure, role-based pet adoption platform connecting users with shelters. Developed a robust RESTful API using Spring Boot and Spring Security (implementing JWT authentication and BCrypt hashing) and a dynamic React/Vite frontend.</p>
+                    <p class="text-gray-300 mb-4">Engineered a secure, multi-role system (USER, SHELTER, ADMIN) and a structured adoption request and appointment workflow, significantly streamlining the process for both users and administrators.</p>
+                    <div class="flex space-x-2 mt-4">
+                        <a href="https://www.youtube.com/watch?v=AkLVMMvlY-A" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center">
+                            <i class="fab fa-youtube mr-1"></i> Demo
+                        </a>
+                        <a href="https://github.com/HemanthGongada/Pet-Adoption-System" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center ml-4">
+                            <i class="fab fa-github mr-1"></i> Code
+                        </a>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="project-card bg-gray-800 rounded-lg shadow-lg p-6" data-aos="zoom-in" data-aos-delay="100">
+                    <h3 class="text-xl font-semibold mb-2 text-indigo-400">Library Management System</h3>
+                    <p class="text-gray-300 mb-4">The Library Management System is a software application that helps manage library operations like adding books, issuing them to members, and tracking returns. It replaces manual methods with a digital solution to save time and reduce errors.</p>
+                    <p class="text-gray-300 mb-4">Built using Java and a database for data storage, it offers a simple and user-friendly interface. This system makes library management easier, faster, and more efficient.</p>
+                    <a href="https://github.com/HemanthGongada/LibraryManagementSystem" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center">
+                        <i class="fab fa-github mr-1"></i> View Code
+                    </a>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="project-card bg-gray-800 rounded-lg shadow-lg p-6" data-aos="zoom-in" data-aos-delay="200">
+                    <h3 class="text-xl font-semibold mb-2 text-indigo-400">Improved Sleep Stage Classification Using ML</h3>
+                    <p class="text-gray-300 mb-4">Sleep classification is an important research area in healthcare, as accurate identification of sleep stages helps in diagnosing and treating various sleep disorders, such as insomnia, sleep apnea, and narcolepsy.</p>
+                    <p class="text-gray-300 mb-4">This project aims to enhance sleep stage classification accuracy using Machine Learning (ML) techniques combined with data augmentation methods to overcome data scarcity and imbalance issues.</p>
+                    <a href="https://drive.google.com/file/d/13S42zH3fYO0UKujv7C08a-PqV8e72tAG/view?usp=sharing" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center">
+                        <i class="fas fa-file-pdf mr-1"></i> View Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">My Skills</h2>
+            <div class="flex flex-wrap justify-center" data-aos="fade-up" data-aos-delay="100">
+                <span class="skill-badge">Java</span>
+                <span class="skill-badge">Spring Boot</span>
+                <span class="skill-badge">RESTful API Development</span>
+                <span class="skill-badge">MySQL</span>
+                <span class="skill-badge">DBMS</span>
+                <span class="skill-badge">React.js</span>
+                <span class="skill-badge">HTML & CSS</span>
+                <span class="skill-badge">Data Structures & Algorithms</span>
+                <span class="skill-badge">Object Oriented Programming (OOP)</span>
+                <span class="skill-badge">Operating Systems (OS)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">Get in Touch</h2>
+            <div class="max-w-lg mx-auto text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="mb-6 p-4 bg-gray-800 rounded-lg">
+                    <i class="fas fa-envelope text-indigo-400 text-2xl mb-2"></i>
+                    <p class="text-lg">Email: <a href="mailto:hemanthgongada134@gmail.com" class="text-indigo-400 hover:underline">hemanthgongada134@gmail.com</a></p>
+                </div>
+                              <div class="mb-6 p-4 bg-gray-800 rounded-lg">
+                    <i class="fab fa-linkedin text-indigo-400 text-2xl mb-2"></i>
+                    <p class="text-lg">LinkedIn: <a href="https://www.linkedin.com/in/hemanth-gongada-3917792a4/" target="_blank" class="text-indigo-400 hover:underline">Hemanth Gongada</a></p>
+                </div>
+                <div class="mb-6 p-4 bg-gray-800 rounded-lg">
+                    <i class="fab fa-github text-indigo-400 text-2xl mb-2"></i>
+                    <p class="text-lg">GitHub: <a href="https://github.com/HemanthGongada" target="_blank" class="text-indigo-400 hover:underline">HemanthGongada</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Hemanth Gongada. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init();
+
+        // Initialize Particles.js
+        particlesJS('hero-particles', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.4, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
+            },
+            retina_detect: true
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
