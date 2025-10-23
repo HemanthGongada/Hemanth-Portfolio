@@ -79,6 +79,17 @@
         .experience-card:hover {
             transform: translateX(5px);
         }
+        .certification-card {
+            background: rgba(31, 41, 55, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #10b981;
+            transition: transform 0.3s ease;
+        }
+        .certification-card:hover {
+            transform: translateX(5px);
+        }
     </style>
 </head>
 <body class="bg-gray-900 text-white smooth-scroll">
@@ -94,6 +105,7 @@
                 <a href="#about" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">About</a>
                 <a href="#experience" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Experience</a>
                 <a href="#projects" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Projects</a>
+                <a href="#certifications" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Certifications</a>
                 <a href="#skills" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Skills</a>
                 <a href="#contact" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Contact</a>
             </div>
@@ -228,6 +240,9 @@
                     <a href="https://github.com/HemanthGongada/Pet-Adoption-System" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center ml-4">
                         <i class="fab fa-github mr-1"></i> Code
                     </a>
+                    <a href="http://care4pets.s3-website.eu-north-1.amazonaws.com" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center ml-4">
+                        <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                    </a>
                 </div>
             </div>
             <!-- Project Card 2 -->
@@ -252,8 +267,68 @@
     </div>
 </section>
 
+<!-- Certifications Section -->
+<section id="certifications" class="py-20 bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">Certifications</h2>
+        <div class="max-w-4xl mx-auto">
+            <!-- Certification 1 -->
+            <div class="certification-card" data-aos="fade-right">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start">
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-400">Software Engineering Job Simulation</h3>
+                        <p class="text-lg font-medium">Forage JpMorgan Chase & Co</p>
+                    </div>
+                    <div class="mt-2 md:mt-0">
+                        <a href="https://drive.google.com/file/d/1kX2Irnk1T51wpkC2UEfW0nxBZMixkXJc/view?usp=drivesdk" target="_blank" class="bg-green-600 text-white px-3 py-1 rounded-full text-sm hover:bg-green-700 transition">View Certificate</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certification 2 -->
+            <div class="certification-card" data-aos="fade-right" data-aos-delay="100">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start">
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-400">Paper Presentation - Improved Sleep Stage Classification</h3>
+                        <p class="text-lg font-medium">ICSCSA 2025</p>
+                    </div>
+                    <div class="mt-2 md:mt-0">
+                        <a href="https://drive.google.com/file/d/1jICVVsEgV4uw0dvj416kH9uo4CeNQMJi/view?usp=sharing" target="_blank" class="bg-green-600 text-white px-3 py-1 rounded-full text-sm hover:bg-green-700 transition">View Certificate</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certification 3 -->
+            <div class="certification-card" data-aos="fade-right" data-aos-delay="200">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start">
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-400">SQL and Relational Databases 101</h3>
+                        <p class="text-lg font-medium">IBM Cognitive Class</p>
+                    </div>
+                    <div class="mt-2 md:mt-0">
+                        <a href="https://courses.cognitiveclass.ai/certificates/97c260ffdd594e94b55e4f8d4f0ae758" target="_blank" class="bg-green-600 text-white px-3 py-1 rounded-full text-sm hover:bg-green-700 transition">View Certificate</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certification 4 -->
+            <div class="certification-card" data-aos="fade-right" data-aos-delay="300">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start">
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-400">Data Structures & Algorithms Using Java</h3>
+                        <p class="text-lg font-medium">Infosys Spring Board</p>
+                    </div>
+                    <div class="mt-2 md:mt-0">
+                        <a href="https://drive.google.com/file/d/1jzvka23zyFgmHBlcQwQvdpJft3JxM9eJ/view?usp=sharing" target="_blank" class="bg-green-600 text-white px-3 py-1 rounded-full text-sm hover:bg-green-700 transition">View Certificate</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Skills Section -->
-<section id="skills" class="py-20 bg-gray-800">
+<section id="skills" class="py-20 bg-gray-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">My Skills</h2>
         <div class="flex flex-wrap justify-center" data-aos="fade-up" data-aos-delay="100">
