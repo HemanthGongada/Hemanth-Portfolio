@@ -5,133 +5,227 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hemanth Gongada - Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text);
+            overflow-x: hidden;
         }
+
         .smooth-scroll {
             scroll-behavior: smooth;
         }
-        .project-card:hover {
-            transform: translateY(-10px);
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
         }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
         .gradient-text {
-            background: linear-gradient(to right, #4f46e5, #ec4899);
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
         .gradient-bg {
-            background: linear-gradient(to right, #4f46e5, #ec4899);
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
         }
-        #hero-particles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: 0;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 1;
-        }
-        .hero-title {
-            color: #ffffff;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
+
         .skill-badge {
             display: inline-block;
-            background: rgba(79, 70, 229, 0.2);
-            color: #c7d2fe;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
             padding: 0.5rem 1rem;
             border-radius: 20px;
             margin: 0.25rem;
-            border: 1px solid rgba(99, 102, 241, 0.5);
+            border: 1px solid rgba(79, 70, 229, 0.2);
             transition: all 0.3s ease;
+            font-weight: 500;
         }
+
         .skill-badge:hover {
-            background: rgba(79, 70, 229, 0.4);
+            background: rgba(79, 70, 229, 0.2);
             transform: translateY(-3px);
         }
+
         .profile-image {
-            border: 4px solid #4f46e5;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 4px solid var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease;
         }
+
         .profile-image:hover {
             transform: scale(1.05);
         }
+
+        .experience-card, .certification-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
         .experience-card {
-            background: rgba(31, 41, 55, 0.7);
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-left: 4px solid #4f46e5;
-            transition: transform 0.3s ease;
+            border-left: 4px solid var(--primary);
         }
-        .experience-card:hover {
-            transform: translateX(5px);
-        }
+
         .certification-card {
-            background: rgba(31, 41, 55, 0.7);
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-left: 4px solid #10b981;
-            transition: transform 0.3s ease;
+            border-left: 4px solid var(--secondary);
         }
-        .certification-card:hover {
+
+        .experience-card:hover, .certification-card:hover {
             transform: translateX(5px);
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .floating-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
         }
     </style>
 </head>
-<body class="bg-gray-900 text-white smooth-scroll">
+<body class="smooth-scroll">
 <!-- Navigation -->
-<nav class="bg-gray-800 shadow-lg fixed w-full z-20">
+<nav class="bg-white shadow-sm sticky top-0 w-full z-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex items-center">
                 <h1 class="text-2xl font-bold gradient-text">Hemanth Gongada</h1>
             </div>
             <div class="flex items-center space-x-6">
-                <a href="#home" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Home</a>
-                <a href="#about" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">About</a>
-                <a href="#experience" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Experience</a>
-                <a href="#projects" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Projects</a>
-                <a href="#certifications" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Certifications</a>
-                <a href="#skills" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Skills</a>
-                <a href="#contact" class="text-gray-300 hover:text-white hover:border-b-2 hover:border-indigo-500 transition">Contact</a>
+                <a href="#home" class="nav-link text-gray-600 hover:text-indigo-600 transition font-medium">Home</a>
+                <a href="#about" class="nav-link text-gray-600 hover:text-indigo-600 transition font-medium">About</a>
+                <a href="#experience" class="nav-link text-gray-600 hover:text-indigo-600 transition font-medium">Experience</a>
+                <a href="#projects" class="nav-link text-gray-600 hover:text-indigo-600 transition font-medium">Projects</a>
+                <a href="#certifications" class="nav-link text-gray-600 hover:text-indigo-600 transition font-medium">Certifications</a>
+                <a href="#skills" class="nav-link text-gray-600 hover:text-indigo-600 transition font-medium">Skills</a>
+                <a href="#contact" class="nav-link text-gray-600 hover:text-indigo-600 transition font-medium">Contact</a>
             </div>
         </div>
     </div>
 </nav>
 
 <!-- Hero Section -->
-<section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 relative overflow-hidden">
-    <div id="hero-particles"></div>
-    <div class="hero-content text-center" data-aos="fade-up" data-aos-duration="1000">
-        <h1 class="text-5xl md:text-6xl font-bold mb-4 hero-title">Hemanth Gongada</h1>
-        <p class="text-xl mb-6 max-w-md mx-auto">Java & Full Stack Development Enthusiast</p>
-        <p class="text-lg mb-8 max-w-lg mx-auto">Passionate About Creating Impactful Software</p>
-        <a href="#contact" class="bg-indigo-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-700 transition mr-4">Get in Touch</a>
-        <a href="#projects" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-indigo-600 transition mr-4">View Projects</a>
-        <button id="download-resume" class="bg-green-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-green-700 transition">
-            <i class="fas fa-download mr-2"></i>View Resume
-        </button>
+<section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="floating-bg">
+        <div class="floating-element top-10 left-10 w-20 h-20 bg-indigo-100" style="animation-delay: 0s;"></div>
+        <div class="floating-element top-1/4 right-20 w-16 h-16 bg-blue-100" style="animation-delay: 0.5s;"></div>
+        <div class="floating-element bottom-20 left-1/4 w-24 h-24 bg-purple-100" style="animation-delay: 1s;"></div>
+        <div class="floating-element bottom-10 right-10 w-12 h-12 bg-indigo-100" style="animation-delay: 1.5s;"></div>
+        <div class="floating-element top-1/3 left-1/3 w-14 h-14 bg-blue-100" style="animation-delay: 2s;"></div>
+        <div class="floating-element top-2/3 right-1/4 w-18 h-18 bg-purple-100" style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <div class="text-center max-w-3xl mx-auto px-4 content-wrapper" data-aos="fade-up" data-aos-duration="1000">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4 text-gray-800">Hemanth Gongada</h1>
+        <p class="text-xl mb-6 text-gray-600">Java & Full Stack Development Enthusiast</p>
+        <p class="text-lg mb-8 text-gray-500 max-w-lg mx-auto">Passionate About Creating Impactful Software Solutions</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#contact" class="bg-indigo-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-700 transition shadow-md">Get in Touch</a>
+            <a href="#projects" class="bg-white border-2 border-indigo-600 text-indigo-600 px-8 py-3 rounded-full font-semibold hover:bg-indigo-50 transition shadow-md">View Projects</a>
+            <button id="download-resume" class="bg-green-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-green-700 transition shadow-md flex items-center">
+                <i class="fas fa-download mr-2"></i>View Resume
+            </button>
+        </div>
     </div>
 </section>
 
 <!-- About Section -->
-<section id="about" class="py-20 bg-gray-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">About Me</h2>
+<section id="about" class="py-20 bg-white relative overflow-hidden">
+    <div class="floating-bg">
+        <div class="floating-element top-20 right-10 w-16 h-16 bg-indigo-100" style="animation-delay: 0.2s;"></div>
+        <div class="floating-element bottom-40 left-10 w-20 h-20 bg-blue-100" style="animation-delay: 0.7s;"></div>
+        <div class="floating-element top-1/2 right-1/4 w-12 h-12 bg-purple-100" style="animation-delay: 1.2s;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 content-wrapper">
+        <h2 class="text-4xl font-bold text-center mb-10 section-title" data-aos="fade-up">About Me</h2>
         <div class="flex flex-col md:flex-row items-center" data-aos="fade-right">
             <div class="md:w-1/3 mb-6 md:mb-0 flex justify-center">
                 <img
@@ -142,15 +236,18 @@
                 >
             </div>
             <div class="md:w-2/3 md:pl-10">
-                <p class="text-lg mb-4">
+                <p class="text-lg mb-4 text-gray-700">
                     Results-oriented recent graduate with a strong foundation in Java, Spring Boot, and MySQL, complemented by front-end skills in React.js. Proven ability to deliver full-stack solutions, demonstrated by developing a pet adoption platform that streamlined multi-role workflows and a library management system that automated inventory tracking.
                 </p>
-                <p class="text-lg">
+                <p class="text-lg text-gray-700 mb-6">
                     Eager to apply my practical experience from an internship and academic projects to build scalable and efficient software.
                 </p>
                 <div class="mt-6 flex space-x-4">
-                    <a href="mailto:hemanthgongada134@gmail.com" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition flex items-center">
+                    <a href="mailto:hemanthgongada134@gmail.com" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition flex items-center shadow-md">
                         <i class="fas fa-envelope mr-2"></i> Email Me
+                    </a>
+                    <a href="https://www.linkedin.com/in/hemanth-gongada-3917792a4/" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition flex items-center shadow-md">
+                        <i class="fab fa-linkedin mr-2"></i> LinkedIn
                     </a>
                 </div>
             </div>
@@ -159,63 +256,46 @@
 </section>
 
 <!-- Experience Section -->
-<section id="experience" class="py-20 bg-gray-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">Professional Experience</h2>
+<section id="experience" class="py-20 bg-gray-50 relative overflow-hidden">
+    <div class="floating-bg">
+        <div class="floating-element top-10 left-20 w-18 h-18 bg-indigo-100" style="animation-delay: 0.4s;"></div>
+        <div class="floating-element bottom-20 right-20 w-14 h-14 bg-blue-100" style="animation-delay: 0.9s;"></div>
+        <div class="floating-element top-1/3 left-1/4 w-16 h-16 bg-purple-100" style="animation-delay: 1.4s;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 content-wrapper">
+        <h2 class="text-4xl font-bold text-center mb-10 section-title" data-aos="fade-up">Professional Experience</h2>
 
         <div class="max-w-4xl mx-auto">
-            <!-- Web Development Intern -->
+            <!-- Software Engineer Intern -->
             <div class="experience-card" data-aos="fade-right">
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start">
                     <div>
-                        <h3 class="text-xl font-semibold text-indigo-400">Web Development Intern</h3>
-                        <p class="text-lg font-medium">Rk Info Systems</p>
+                        <h3 class="text-xl font-semibold text-indigo-600">Software Engineer Intern</h3>
+                        <p class="text-lg font-medium text-gray-700">Rk Info Systems</p>
+                        <p class="text-sm text-gray-500 mt-1">Tech Stack: Java, Spring Boot, MySQL, HTML, CSS, REST APIs, Git</p>
                     </div>
                     <div class="mt-2 md:mt-0">
-                        <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm">April 2024 - June 2024</span>
-                        <p class="text-gray-400 mt-1">Hyderabad, India</p>
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-medium">April 2024 - June 2024</span>
+                        <p class="text-gray-500 mt-1">Hyderabad, India</p>
                     </div>
                 </div>
                 <ul class="mt-4 space-y-2">
                     <li class="flex items-start">
-                        <i class="fas fa-circle text-indigo-400 mt-1 mr-2 text-xs"></i>
-                        <span>Improved network outage visibility by developing a dynamic web viewer used by operations teams.</span>
+                        <i class="fas fa-circle text-indigo-500 mt-1 mr-2 text-xs"></i>
+                        <span class="text-gray-700">Developed a web-based monitoring application to track and visualize system outages in real time.</span>
                     </li>
                     <li class="flex items-start">
-                        <i class="fas fa-circle text-indigo-400 mt-1 mr-2 text-xs"></i>
-                        <span>Accelerated mean-time-to-diagnosis by 25% through intuitive data filtering and real-time status updates.</span>
+                        <i class="fas fa-circle text-indigo-500 mt-1 mr-2 text-xs"></i>
+                        <span class="text-gray-700">Implemented RESTful APIs using Spring Boot and Java to fetch and update outage data efficiently.</span>
                     </li>
                     <li class="flex items-start">
-                        <i class="fas fa-circle text-indigo-400 mt-1 mr-2 text-xs"></i>
-                        <span>Streamlined the incident management workflow by translating complex outage data into actionable visual insights.</span>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Cybersecurity Intern -->
-            <div class="experience-card" data-aos="fade-right" data-aos-delay="100">
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start">
-                    <div>
-                        <h3 class="text-xl font-semibold text-indigo-400">Cybersecurity Intern</h3>
-                        <p class="text-lg font-medium">Cisco Networking Academy</p>
-                    </div>
-                    <div class="mt-2 md:mt-0">
-                        <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm">November 2023 - December 2023</span>
-                        <p class="text-gray-400 mt-1">Virtual</p>
-                    </div>
-                </div>
-                <ul class="mt-4 space-y-2">
-                    <li class="flex items-start">
-                        <i class="fas fa-circle text-indigo-400 mt-1 mr-2 text-xs"></i>
-                        <span>Resolved simulated security incidents by applying threat detection and ethical hacking techniques in practical labs.</span>
+                        <i class="fas fa-circle text-indigo-500 mt-1 mr-2 text-xs"></i>
+                        <span class="text-gray-700">Improved data processing efficiency by reducing API response time by 30% through query optimization.</span>
                     </li>
                     <li class="flex items-start">
-                        <i class="fas fa-circle text-indigo-400 mt-1 mr-2 text-xs"></i>
-                        <span>Improved analytical problem-solving by deconstructing real-world attack vectors and developing effective countermeasures.</span>
-                    </li>
-                    <li class="flex items-start">
-                        <i class="fas fa-circle text-indigo-400 mt-1 mr-2 text-xs"></i>
-                        <span>Gained practical experience with security frameworks through the successful completion of virtual cybersecurity scenarios.</span>
+                        <i class="fas fa-circle text-indigo-500 mt-1 mr-2 text-xs"></i>
+                        <span class="text-gray-700">Deployed the application on a cloud platform AWS ensuring 24/7 uptime monitoring.</span>
                     </li>
                 </ul>
             </div>
@@ -224,42 +304,63 @@
 </section>
 
 <!-- Projects Section -->
-<section id="projects" class="py-20 bg-gray-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">My Projects</h2>
+<section id="projects" class="py-20 bg-white relative overflow-hidden">
+    <div class="floating-bg">
+        <div class="floating-element top-20 right-1/4 w-16 h-16 bg-indigo-100" style="animation-delay: 0.6s;"></div>
+        <div class="floating-element bottom-40 left-20 w-14 h-14 bg-blue-100" style="animation-delay: 1.1s;"></div>
+        <div class="floating-element top-1/2 right-10 w-18 h-18 bg-purple-100" style="animation-delay: 1.6s;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 content-wrapper">
+        <h2 class="text-4xl font-bold text-center mb-10 section-title" data-aos="fade-up">My Projects</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Project Card 1 -->
-            <div class="project-card bg-gray-800 rounded-lg shadow-lg p-6" data-aos="zoom-in">
-                <h3 class="text-xl font-semibold mb-2 text-indigo-400">Care4Pets - Pet Adoption System</h3>
-                <p class="text-gray-300 mb-4">A secure, role-based pet adoption platform connecting users with shelters. Developed a robust RESTful API using Spring Boot and Spring Security (implementing JWT authentication and BCrypt hashing) and a dynamic React/Vite frontend.</p>
-                <p class="text-gray-300 mb-4">Engineered a secure, multi-role system (USER, SHELTER, ADMIN) and a structured adoption request and appointment workflow, significantly streamlining the process for both users and administrators.</p>
+            <div class="project-card p-6" data-aos="zoom-in">
+                <div class="mb-4">
+                    <div class="w-12 h-12 rounded-lg bg-indigo-100 flex items-center justify-center mb-3">
+                        <i class="fas fa-paw text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Care4Pets - Pet Adoption System</h3>
+                </div>
+                <p class="text-gray-600 mb-4">A secure, role-based pet adoption platform connecting users with shelters. Developed a robust RESTful API using Spring Boot and Spring Security (implementing JWT authentication and BCrypt hashing) and a dynamic React/Vite frontend.</p>
+                <p class="text-gray-600 mb-4">Engineered a secure, multi-role system (USER, SHELTER, ADMIN) and a structured adoption request and appointment workflow, significantly streamlining the process for both users and administrators.</p>
                 <div class="flex space-x-2 mt-4">
-                    <a href="https://www.youtube.com/watch?v=AkLVMMvlY-A" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center">
+                    <a href="https://www.youtube.com/watch?v=AkLVMMvlY-A" target="_blank" class="text-indigo-600 font-semibold hover:underline flex items-center">
                         <i class="fab fa-youtube mr-1"></i> Demo
                     </a>
-                    <a href="https://github.com/HemanthGongada/Pet-Adoption-System" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center ml-4">
+                    <a href="https://github.com/HemanthGongada/Pet-Adoption-System" target="_blank" class="text-indigo-600 font-semibold hover:underline flex items-center ml-4">
                         <i class="fab fa-github mr-1"></i> Code
                     </a>
-                    <a href="http://care4pets.s3-website.eu-north-1.amazonaws.com" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center ml-4">
+                    <a href="http://care4pets.s3-website.eu-north-1.amazonaws.com" target="_blank" class="text-indigo-600 font-semibold hover:underline flex items-center ml-4">
                         <i class="fas fa-external-link-alt mr-1"></i> Live Demo
                     </a>
                 </div>
             </div>
             <!-- Project Card 2 -->
-            <div class="project-card bg-gray-800 rounded-lg shadow-lg p-6" data-aos="zoom-in" data-aos-delay="100">
-                <h3 class="text-xl font-semibold mb-2 text-indigo-400">Library Management System</h3>
-                <p class="text-gray-300 mb-4">The Library Management System is a software application that helps manage library operations like adding books, issuing them to members, and tracking returns. It replaces manual methods with a digital solution to save time and reduce errors.</p>
-                <p class="text-gray-300 mb-4">Built using Java and a database for data storage, it offers a simple and user-friendly interface. This system makes library management easier, faster, and more efficient.</p>
-                <a href="https://github.com/HemanthGongada/LibraryManagementSystem" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center">
+            <div class="project-card p-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="mb-4">
+                    <div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center mb-3">
+                        <i class="fas fa-book text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Library Management System</h3>
+                </div>
+                <p class="text-gray-600 mb-4">The Library Management System is a software application that helps manage library operations like adding books, issuing them to members, and tracking returns. It replaces manual methods with a digital solution to save time and reduce errors.</p>
+                <p class="text-gray-600 mb-4">Built using Java and a database for data storage, it offers a simple and user-friendly interface. This system makes library management easier, faster, and more efficient.</p>
+                <a href="https://github.com/HemanthGongada/LibraryManagementSystem" target="_blank" class="text-indigo-600 font-semibold hover:underline flex items-center">
                     <i class="fab fa-github mr-1"></i> View Code
                 </a>
             </div>
             <!-- Project Card 3 -->
-            <div class="project-card bg-gray-800 rounded-lg shadow-lg p-6" data-aos="zoom-in" data-aos-delay="200">
-                <h3 class="text-xl font-semibold mb-2 text-indigo-400">Improved Sleep Stage Classification Using ML</h3>
-                <p class="text-gray-300 mb-4">Sleep classification is an important research area in healthcare, as accurate identification of sleep stages helps in diagnosing and treating various sleep disorders, such as insomnia, sleep apnea, and narcolepsy.</p>
-                <p class="text-gray-300 mb-4">This project aims to enhance sleep stage classification accuracy using Machine Learning (ML) techniques combined with data augmentation methods to overcome data scarcity and imbalance issues.</p>
-                <a href="https://drive.google.com/file/d/13S42zH3fYO0UKujv7C08a-PqV8e72tAG/view?usp=sharing" target="_blank" class="text-indigo-400 font-semibold hover:underline flex items-center">
+            <div class="project-card p-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="mb-4">
+                    <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center mb-3">
+                        <i class="fas fa-brain text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Improved Sleep Stage Classification Using ML</h3>
+                </div>
+                <p class="text-gray-600 mb-4">Sleep classification is an important research area in healthcare, as accurate identification of sleep stages helps in diagnosing and treating various sleep disorders, such as insomnia, sleep apnea, and narcolepsy.</p>
+                <p class="text-gray-600 mb-4">This project aims to enhance sleep stage classification accuracy using Machine Learning (ML) techniques combined with data augmentation methods to overcome data scarcity and imbalance issues.</p>
+                <a href="https://drive.google.com/file/d/13S42zH3fYO0UKujv7C08a-PqV8e72tAG/view?usp=sharing" target="_blank" class="text-indigo-600 font-semibold hover:underline flex items-center">
                     <i class="fas fa-file-pdf mr-1"></i> View Report
                 </a>
             </div>
@@ -268,19 +369,25 @@
 </section>
 
 <!-- Certifications Section -->
-<section id="certifications" class="py-20 bg-gray-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">Certifications</h2>
+<section id="certifications" class="py-20 bg-gray-50 relative overflow-hidden">
+    <div class="floating-bg">
+        <div class="floating-element top-10 right-20 w-16 h-16 bg-indigo-100" style="animation-delay: 0.8s;"></div>
+        <div class="floating-element bottom-10 left-1/4 w-20 h-20 bg-blue-100" style="animation-delay: 1.3s;"></div>
+        <div class="floating-element top-1/2 right-1/3 w-14 h-14 bg-purple-100" style="animation-delay: 1.8s;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 content-wrapper">
+        <h2 class="text-4xl font-bold text-center mb-10 section-title" data-aos="fade-up">Certifications</h2>
         <div class="max-w-4xl mx-auto">
             <!-- Certification 1 -->
             <div class="certification-card" data-aos="fade-right">
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start">
                     <div>
-                        <h3 class="text-xl font-semibold text-green-400">Software Engineering Job Simulation</h3>
-                        <p class="text-lg font-medium">Forage JpMorgan Chase & Co</p>
+                        <h3 class="text-xl font-semibold text-green-600">Software Engineering Job Simulation</h3>
+                        <p class="text-lg font-medium text-gray-700">Forage JpMorgan Chase & Co</p>
                     </div>
                     <div class="mt-2 md:mt-0">
-                        <a href="https://drive.google.com/file/d/1kX2Irnk1T51wpkC2UEfW0nxBZMixkXJc/view?usp=drivesdk" target="_blank" class="bg-green-600 text-white px-3 py-1 rounded-full text-sm hover:bg-green-700 transition">View Certificate</a>
+                        <a href="https://drive.google.com/file/d/1kX2Irnk1T51wpkC2UEfW0nxBZMixkXJc/view?usp=drivesdk" target="_blank" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium hover:bg-green-200 transition">View Certificate</a>
                     </div>
                 </div>
             </div>
@@ -289,11 +396,11 @@
             <div class="certification-card" data-aos="fade-right" data-aos-delay="100">
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start">
                     <div>
-                        <h3 class="text-xl font-semibold text-green-400">Paper Presentation - Improved Sleep Stage Classification</h3>
-                        <p class="text-lg font-medium">ICSCSA 2025</p>
+                        <h3 class="text-xl font-semibold text-green-600">Cybersecurity</h3>
+                        <p class="text-lg font-medium text-gray-700">Cisco Networking Academy</p>
                     </div>
                     <div class="mt-2 md:mt-0">
-                        <a href="https://drive.google.com/file/d/1jICVVsEgV4uw0dvj416kH9uo4CeNQMJi/view?usp=sharing" target="_blank" class="bg-green-600 text-white px-3 py-1 rounded-full text-sm hover:bg-green-700 transition">View Certificate</a>
+                        <a href="https://drive.google.com/file/d/1YDnBMpC3LUAf17L05Tc4P32wies22ksu/view" target="_blank" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium hover:bg-green-200 transition">View Certificate</a>
                     </div>
                 </div>
             </div>
@@ -302,11 +409,11 @@
             <div class="certification-card" data-aos="fade-right" data-aos-delay="200">
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start">
                     <div>
-                        <h3 class="text-xl font-semibold text-green-400">SQL and Relational Databases 101</h3>
-                        <p class="text-lg font-medium">IBM Cognitive Class</p>
+                        <h3 class="text-xl font-semibold text-green-600">Paper Presentation - Improved Sleep Stage Classification</h3>
+                        <p class="text-lg font-medium text-gray-700">ICSCSA 2025</p>
                     </div>
                     <div class="mt-2 md:mt-0">
-                        <a href="https://courses.cognitiveclass.ai/certificates/97c260ffdd594e94b55e4f8d4f0ae758" target="_blank" class="bg-green-600 text-white px-3 py-1 rounded-full text-sm hover:bg-green-700 transition">View Certificate</a>
+                        <a href="https://drive.google.com/file/d/1jICVVsEgV4uw0dvj416kH9uo4CeNQMJi/view?usp=sharing" target="_blank" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium hover:bg-green-200 transition">View Certificate</a>
                     </div>
                 </div>
             </div>
@@ -315,11 +422,24 @@
             <div class="certification-card" data-aos="fade-right" data-aos-delay="300">
                 <div class="flex flex-col md:flex-row md:justify-between md:items-start">
                     <div>
-                        <h3 class="text-xl font-semibold text-green-400">Data Structures & Algorithms Using Java</h3>
-                        <p class="text-lg font-medium">Infosys Spring Board</p>
+                        <h3 class="text-xl font-semibold text-green-600">SQL and Relational Databases 101</h3>
+                        <p class="text-lg font-medium text-gray-700">IBM Cognitive Class</p>
                     </div>
                     <div class="mt-2 md:mt-0">
-                        <a href="https://drive.google.com/file/d/1jzvka23zyFgmHBlcQwQvdpJft3JxM9eJ/view?usp=sharing" target="_blank" class="bg-green-600 text-white px-3 py-1 rounded-full text-sm hover:bg-green-700 transition">View Certificate</a>
+                        <a href="https://courses.cognitiveclass.ai/certificates/97c260ffdd594e94b55e4f8d4f0ae758" target="_blank" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium hover:bg-green-200 transition">View Certificate</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certification 5 -->
+            <div class="certification-card" data-aos="fade-right" data-aos-delay="400">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start">
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-600">Data Structures & Algorithms Using Java</h3>
+                        <p class="text-lg font-medium text-gray-700">Infosys Spring Board</p>
+                    </div>
+                    <div class="mt-2 md:mt-0">
+                        <a href="https://drive.google.com/file/d/1jzvka23zyFgmHBlcQwQvdpJft3JxM9eJ/view?usp=sharing" target="_blank" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium hover:bg-green-200 transition">View Certificate</a>
                     </div>
                 </div>
             </div>
@@ -328,9 +448,15 @@
 </section>
 
 <!-- Skills Section -->
-<section id="skills" class="py-20 bg-gray-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">My Skills</h2>
+<section id="skills" class="py-20 bg-white relative overflow-hidden">
+    <div class="floating-bg">
+        <div class="floating-element top-10 left-10 w-18 h-18 bg-indigo-100" style="animation-delay: 1s;"></div>
+        <div class="floating-element bottom-20 right-10 w-14 h-14 bg-blue-100" style="animation-delay: 1.5s;"></div>
+        <div class="floating-element top-1/3 right-1/4 w-16 h-16 bg-purple-100" style="animation-delay: 2s;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 content-wrapper">
+        <h2 class="text-4xl font-bold text-center mb-10 section-title" data-aos="fade-up">My Skills</h2>
         <div class="flex flex-wrap justify-center" data-aos="fade-up" data-aos-delay="100">
             <span class="skill-badge">Java</span>
             <span class="skill-badge">Spring Boot</span>
@@ -347,28 +473,34 @@
 </section>
 
 <!-- Contact Section -->
-<section id="contact" class="py-20 bg-gray-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-4xl font-bold text-center mb-10 gradient-text" data-aos="fade-up">Get in Touch</h2>
+<section id="contact" class="py-20 bg-gray-50 relative overflow-hidden">
+    <div class="floating-bg">
+        <div class="floating-element top-20 left-1/4 w-16 h-16 bg-indigo-100" style="animation-delay: 1.2s;"></div>
+        <div class="floating-element bottom-40 right-20 w-14 h-14 bg-blue-100" style="animation-delay: 1.7s;"></div>
+        <div class="floating-element top-1/2 left-10 w-18 h-18 bg-purple-100" style="animation-delay: 2.2s;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 content-wrapper">
+        <h2 class="text-4xl font-bold text-center mb-10 section-title" data-aos="fade-up">Get in Touch</h2>
         <div class="max-w-lg mx-auto text-center" data-aos="fade-up" data-aos-delay="100">
-            <div class="mb-6 p-4 bg-gray-800 rounded-lg">
-                <i class="fas fa-envelope text-indigo-400 text-2xl mb-2"></i>
-                <p class="text-lg">Email: <a href="mailto:hemanthgongada134@gmail.com" class="text-indigo-400 hover:underline">hemanthgongada134@gmail.com</a></p>
+            <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border border-gray-200">
+                <i class="fas fa-envelope text-indigo-600 text-2xl mb-2"></i>
+                <p class="text-lg text-gray-700">Email: <a href="mailto:hemanthgongada134@gmail.com" class="text-indigo-600 hover:underline font-medium">hemanthgongada134@gmail.com</a></p>
             </div>
-            <div class="mb-6 p-4 bg-gray-800 rounded-lg">
-                <i class="fab fa-linkedin text-indigo-400 text-2xl mb-2"></i>
-                <p class="text-lg">LinkedIn: <a href="https://www.linkedin.com/in/hemanth-gongada-3917792a4/" target="_blank" class="text-indigo-400 hover:underline">Hemanth Gongada</a></p>
+            <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border border-gray-200">
+                <i class="fab fa-linkedin text-blue-600 text-2xl mb-2"></i>
+                <p class="text-lg text-gray-700">LinkedIn: <a href="https://www.linkedin.com/in/hemanth-gongada-3917792a4/" target="_blank" class="text-blue-600 hover:underline font-medium">Hemanth Gongada</a></p>
             </div>
-            <div class="mb-6 p-4 bg-gray-800 rounded-lg">
-                <i class="fab fa-github text-indigo-400 text-2xl mb-2"></i>
-                <p class="text-lg">GitHub: <a href="https://github.com/HemanthGongada" target="_blank" class="text-indigo-400 hover:underline">HemanthGongada</a></p>
+            <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border border-gray-200">
+                <i class="fab fa-github text-gray-800 text-2xl mb-2"></i>
+                <p class="text-lg text-gray-700">GitHub: <a href="https://github.com/HemanthGongada" target="_blank" class="text-gray-800 hover:underline font-medium">HemanthGongada</a></p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Footer -->
-<footer class="bg-gray-800 text-white py-6">
+<footer class="bg-white text-gray-600 py-6 border-t border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <p>&copy; 2025 Hemanth Gongada. All rights reserved.</p>
     </div>
@@ -377,25 +509,6 @@
 <script>
     // Initialize AOS
     AOS.init();
-
-    // Initialize Particles.js
-    particlesJS('hero-particles', {
-        particles: {
-            number: { value: 80, density: { enable: true, value_area: 800 } },
-            color: { value: '#ffffff' },
-            shape: { type: 'circle' },
-            opacity: { value: 0.5, random: true },
-            size: { value: 3, random: true },
-            line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.4, width: 1 },
-            move: { enable: true, speed: 2, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
-        },
-        interactivity: {
-            detect_on: 'canvas',
-            events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },
-            modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
-        },
-        retina_detect: true
-    });
 
     // Smooth scrolling for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -407,10 +520,10 @@
         });
     });
 
-    // Resume download functionality - FIXED WITH YOUR DRIVE LINK
+    // Resume download functionality with updated link
     document.getElementById('download-resume').addEventListener('click', function() {
         // Open your resume in a new tab
-        window.open('https://drive.google.com/file/d/115qgeoRz12jcZoot7IAoVV1a-AuH18sJ/view?usp=sharing', '_blank');
+        window.open('https://drive.google.com/file/d/1IKma-Tcz3mFLFVUBcRuBVV865LlOEYLL/view?usp=sharing', '_blank');
     });
 </script>
 </body>
